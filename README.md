@@ -68,7 +68,13 @@ Node.js 18 or newer. No dependencies, no build step.
 
 ## Privacy
 
-Network and location info comes from [ipinfo.io](https://ipinfo.io). The first IP of the domain you look up is sent there. Nothing else leaves your machine except the DNS lookups and the request to the site itself. With `--detailed`, one extra plain HTTP request goes to that IP directly, without the domain, and the domain is looked up at its own registry over RDAP to read the registrar and registration date. No third party lookup service is used.
+Network and location info comes from [ipinfo.io](https://ipinfo.io). whodis sends it the first IP address of the domain you look up, not the domain name. It is the only third-party lookup service whodis uses.
+
+Apart from that, whodis only talks to:
+
+- your system DNS resolver, for the DNS lookups
+- the site itself and any site it redirects to, over HTTP(S), plus a TLS connection to read the certificate
+- with `--detailed`: the IP directly, with one plain HTTP request that does not include the domain, and the domain's own registry over RDAP, for the registrar and registration date
 
 ## Why
 
