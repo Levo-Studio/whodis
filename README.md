@@ -73,7 +73,7 @@ Network and location info comes from [ipinfo.io](https://ipinfo.io). whodis send
 Apart from that, whodis only talks to:
 
 - your system DNS resolver, for the DNS lookups
-- the site itself and any site it redirects to, over HTTP(S), plus a TLS connection to read the certificate
+- the site itself, its www or non-www variant if the first attempt fails, and any site it redirects to, over HTTP(S), plus a TLS connection to read the certificate
 - with `--detailed`: the IP directly, with one plain HTTP request that does not include the domain, and the domain's own registry over RDAP, for the registrar and registration date
 
 ## Why
