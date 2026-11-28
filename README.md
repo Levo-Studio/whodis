@@ -82,4 +82,4 @@ Because `dig`, `curl -I` and `openssl s_client` are three commands too many.
 
 ## License
 
-MIT. Do whatever you want with it. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
