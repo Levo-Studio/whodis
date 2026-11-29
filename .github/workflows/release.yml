@@ -1,0 +1,56 @@
+name: Release
+
+# Publishes to npm when a GitHub release is published. Merging to main never
+# publishes. Authentication uses npm trusted publishing (OIDC), so there is no
+# npm token in this repository. See docs/releasing.md.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    # Pre-releases are not published to npm.
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          registry-url: https://registry.npmjs.org
+
+      - name: Tag matches package version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "$TAG" != "v$VERSION" ]; then
+            echo "::error::Release tag $TAG does not match package.json version $VERSION"
+            exit 1
+          fi
+
+      - name: Syntax check
+        run: git ls-files '*.js' | xargs -n1 node --check
+
+      - name: CLI starts
+        run: |
+          node index.js --version
+          node index.js --help
+
+      # Trusted publishing needs npm 11.5.1 or later.
+      - name: npm version
+        run: npm --version
+
+      - name: Publish
+        run: npm publish

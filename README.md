@@ -80,6 +80,8 @@ Apart from that, whodis only talks to:
 
 Because `dig`, `curl -I` and `openssl s_client` are three commands too many.
 
+Releases are published from GitHub Actions without tokens. See [docs/releasing.md](docs/releasing.md).
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
