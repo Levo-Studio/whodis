@@ -2,6 +2,8 @@
 
 Ask a domain who it is. It usually answers.
 
+> **Maintenance mode.** whodis is maintained: bugs get fixed and it keeps working with new Node.js versions, but no new features are planned. Pull requests are welcome.
+
 ```
 $ whodis google.com
 
